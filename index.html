@@ -1,0 +1,440 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Threads and Knots Academy - Learn Crochet Online</title>
+  <meta name="description" content="Pakistan's premier online crochet school. Learn from beginner to advanced with premium video classes, pattern libraries, and live demo sessions." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+<div id="badge-popup" role="status" onclick="closeBadge()">
+  <div class="badge-icon">&#127;&#143;</div>
+  <div class="badge-text"><strong>Certificate Earned!</strong><span>Fatima just completed Beginner Crochet I</span></div>
+  <button class="badge-close" aria-label="Dismiss">&#10005;</button>
+</div>
+<div id="form-toast" role="alert"><div class="toast-icon">&#10003;</div><span>Demo class booked! We will contact you soon.</span></div>
+<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+<nav id="sidebar" aria-label="Sidebar navigation">
+  <div class="sidebar-header">
+    <span class="sidebar-logo">Threads &amp; Knots</span>
+    <button id="sidebar-close" onclick="closeSidebar()">&#10005;</button>
+  </div>
+  <div class="sidebar-nav">
+    <a href="#hero" onclick="closeSidebar()"><span class="nav-icon">&#127968;</span> Home</a>
+    <a href="#carousel-section" onclick="closeSidebar()"><span class="nav-icon">&#127912;</span> Collections</a>
+    <a href="#roadmap" onclick="closeSidebar()"><span class="nav-icon">&#128506;</span> Learning Roadmap</a>
+    <a href="#palette-tool" onclick="closeSidebar()"><span class="nav-icon">&#127912;</span> Color Palette Tool</a>
+    <a href="#contact-form-section" onclick="closeSidebar()"><span class="nav-icon">&#128197;</span> Book Free Demo</a>
+    <a href="#testimonials" onclick="closeSidebar()"><span class="nav-icon">&#11088;</span> Student Stories</a>
+    <a href="#faq" onclick="closeSidebar()"><span class="nav-icon">&#128172;</span> FAQ</a>
+    <a href="#main-footer" onclick="closeSidebar()"><span class="nav-icon">&#128205;</span> Contact</a>
+  </div>
+  <div class="sidebar-footer">&#169; 2024 KHAN &middot; Threads &amp; Knots Academy</div>
+</nav>
+<header id="main-header" role="banner">
+  <div class="header-inner">
+    <button id="menu-toggle" onclick="openSidebar()" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#hero" class="header-logo" aria-label="Threads and Knots Academy Home">
+      <svg class="logo-yarn-svg" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="19" cy="19" r="18" fill="#F5EFE6" stroke="#D4B896" stroke-width="1.5"/>
+        <path d="M9 19 C9 13 14 9 19 9 C24 9 29 13 29 19" stroke="#C26B4B" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M12 22 C13 18 16 15 19 15 C22 15 25 18 26 22" stroke="#7A5C3E" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M8 26 Q19 20 30 26" stroke="#D4B896" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <circle cx="19" cy="19" r="3" fill="#C26B4B"/>
+        <circle cx="19" cy="19" r="1.5" fill="#F5EFE6"/>
+      </svg>
+      <div class="logo-text">
+        <span class="logo-main">Threads &amp; Knots</span>
+        <span class="logo-sub">Academy</span>
+      </div>
+    </a>
+    <div class="header-search" role="search">
+      <input type="search" id="header-search-input" placeholder="Search classes, patterns, tutorials..." aria-label="Search" autocomplete="off"/>
+      <span class="search-icon" aria-hidden="true">&#8981;</span>
+    </div>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="#carousel-section">Collections</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#palette-tool">Palette</a>
+      <a href="#contact-form-section">Free Demo</a>
+      <a href="#testimonials">Reviews</a>
+    </nav>
+    <div class="header-auth">
+      <button class="btn-login" id="btn-login-header" onclick="alert('Login portal coming soon!')">Log In</button>
+      <button class="btn-signup" id="btn-signup-header" onclick="document.getElementById('contact-form-section').scrollIntoView({behavior:'smooth'})">Sign Up Free</button>
+    </div>
+  </div>
+</header>
+<section id="hero" aria-labelledby="hero-title">
+  <div class="hero-bg-decor" aria-hidden="true">
+    <div class="hero-grid-lines"></div>
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-content fade-up">
+      <div class="hero-badge">&#10022; Pakistan&#39;s #1 Crochet School</div>
+      <h1 class="hero-title" id="hero-title">Craft Beautiful<br/>Things with<br/><em>Needle &amp; Yarn</em></h1>
+      <p class="hero-subtitle">Join thousands of students mastering the timeless art of crochet from first stitches to heirloom patterns. Guided by expert instructors, at your own pace.</p>
+      <div class="hero-cta-group">
+        <button class="btn-primary" id="hero-cta-demo" onclick="document.getElementById('contact-form-section').scrollIntoView({behavior:'smooth'})">Book Free Demo <span class="arrow">&#8594;</span></button>
+        <button class="btn-ghost" id="hero-cta-roadmap" onclick="document.getElementById('roadmap').scrollIntoView({behavior:'smooth'})">&#9658; View Roadmap</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">4,200+</div><div class="stat-label">Students Enrolled</div></div>
+        <div class="stat-item"><div class="stat-num">120+</div><div class="stat-label">Video Lessons</div></div>
+        <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Satisfaction Rate</div></div>
+      </div>
+    </div>
+    <div class="hero-visual fade-up" style="transition-delay:0.15s">
+      <div class="hero-card-main">
+        <div class="card-inner">
+          <svg class="yarn-svg-art" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+            <defs><radialGradient id="heroGrad" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="#9B7A59"/><stop offset="100%" stop-color="#3D1E0C"/></radialGradient></defs>
+            <rect width="600" height="280" fill="url(#heroGrad)"/>
+            <circle cx="180" cy="140" r="90" fill="none" stroke="#C26B4B" stroke-width="3" opacity="0.7"/>
+            <circle cx="180" cy="140" r="68" fill="none" stroke="#D9876A" stroke-width="2.5" opacity="0.6"/>
+            <circle cx="180" cy="140" r="46" fill="none" stroke="#F5C5A0" stroke-width="2" opacity="0.5"/>
+            <ellipse cx="180" cy="140" rx="90" ry="45" fill="none" stroke="#C26B4B" stroke-width="2" opacity="0.4"/>
+            <ellipse cx="180" cy="140" rx="88" ry="62" fill="none" stroke="#A5543A" stroke-width="1.5" opacity="0.35" transform="rotate(30 180 140)"/>
+            <circle cx="380" cy="110" r="70" fill="none" stroke="#F5EFE6" stroke-width="2.5" opacity="0.5"/>
+            <circle cx="380" cy="110" r="50" fill="none" stroke="#EDE4D6" stroke-width="2" opacity="0.4"/>
+            <ellipse cx="380" cy="110" rx="70" ry="35" fill="none" stroke="#D4B896" stroke-width="2" opacity="0.35"/>
+            <path d="M255 140 Q310 80 380 110 Q440 135 500 90" stroke="#C26B4B" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+            <path d="M255 155 Q310 95 380 125 Q440 150 500 105" stroke="#D9876A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+            <line x1="460" y1="180" x2="510" y2="60" stroke="#F5EFE6" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+            <path d="M460 180 Q450 196 458 204 Q468 210 476 200" stroke="#F5EFE6" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+            <text x="30" y="46" fill="rgba(255,255,255,0.6)" font-family="Georgia,serif" font-style="italic" font-size="14">Premium Wool Collection</text>
+            <text x="30" y="68" fill="rgba(255,255,255,0.9)" font-family="Georgia,serif" font-size="28" font-weight="bold">Terracotta Series</text>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-card-sm c1"><div class="hero-card-sm-inner"><div class="icon">&#129700;</div><div class="val">50+</div><div class="label">Patterns</div></div></div>
+      <div class="hero-card-sm c2"><div class="hero-card-sm-inner"><div class="icon">&#127891;</div><div class="val">Live</div><div class="label">Demo Classes</div></div></div>
+    </div>
+  </div>
+</section>
+<section id="carousel-section" aria-labelledby="carousel-title">
+  <div class="container">
+    <div class="carousel-header">
+      <div>
+        <div class="section-label">Our Collections</div>
+        <h2 class="section-title" id="carousel-title">Premium <em>Wool &amp; Yarn</em><br/>Bundles</h2>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="carousel-prev" aria-label="Previous slide">&#8249;</button>
+        <button class="carousel-btn" id="carousel-next" aria-label="Next slide">&#8250;</button>
+      </div>
+    </div>
+    <div class="carousel-track-wrapper" role="region" aria-label="Yarn collection carousel">
+      <div class="carousel-track" id="carousel-track">
+        <div class="carousel-slide" role="group" aria-label="Slide 1 of 4">
+          <div class="slide-bg"><svg width="100%" height="100%" viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="s1g" cx="65%" cy="40%" r="70%"><stop offset="0%" stop-color="#C26B4B"/><stop offset="50%" stop-color="#7A5C3E"/><stop offset="100%" stop-color="#2E1E12"/></radialGradient></defs><rect width="1200" height="480" fill="url(#s1g)"/><circle cx="900" cy="240" r="220" fill="none" stroke="rgba(245,239,230,0.12)" stroke-width="4"/><circle cx="900" cy="240" r="175" fill="none" stroke="rgba(245,239,230,0.10)" stroke-width="3"/><circle cx="900" cy="240" r="130" fill="none" stroke="rgba(245,239,230,0.08)" stroke-width="2.5"/><ellipse cx="900" cy="240" rx="220" ry="110" fill="none" stroke="rgba(194,107,75,0.25)" stroke-width="3" transform="rotate(25 900 240)"/><ellipse cx="900" cy="240" rx="200" ry="90" fill="none" stroke="rgba(194,107,75,0.2)" stroke-width="2.5" transform="rotate(-20 900 240)"/></svg></div>
+          <div class="slide-overlay"></div>
+          <div class="slide-content"><span class="slide-tag">New Arrival</span><h3 class="slide-title">Terracotta Luxury<br/>Merino Wool Set</h3><p class="slide-desc">Hand-dyed premium merino in our signature terracotta gradient. 200g skeins, buttery soft, perfect for garments and home decor.</p></div>
+        </div>
+        <div class="carousel-slide" role="group" aria-label="Slide 2 of 4">
+          <div class="slide-bg"><svg width="100%" height="100%" viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="s2g" cx="30%" cy="60%" r="75%"><stop offset="0%" stop-color="#5C4229"/><stop offset="45%" stop-color="#7A5C3E"/><stop offset="100%" stop-color="#1A0E05"/></radialGradient></defs><rect width="1200" height="480" fill="url(#s2g)"/><ellipse cx="850" cy="200" rx="260" ry="180" fill="none" stroke="rgba(212,184,150,0.15)" stroke-width="3" transform="rotate(15 850 200)"/><ellipse cx="850" cy="200" rx="200" ry="130" fill="none" stroke="rgba(194,107,75,0.2)" stroke-width="2.5" transform="rotate(-10 850 200)"/><ellipse cx="850" cy="200" rx="150" ry="90" fill="none" stroke="rgba(245,239,230,0.12)" stroke-width="2" transform="rotate(40 850 200)"/><circle cx="850" cy="200" r="60" fill="rgba(122,92,62,0.3)" stroke="rgba(212,184,150,0.2)" stroke-width="2"/><line x1="1000" y1="50" x2="1060" y2="340" stroke="rgba(245,239,230,0.15)" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <div class="slide-overlay"></div>
+          <div class="slide-content"><span class="slide-tag">Best Seller</span><h3 class="slide-title">Professional Crochet<br/>Hook Collection</h3><p class="slide-desc">Ergonomic aluminum hooks in sizes 2mm to 10mm. Anti-slip handles designed for long crochet sessions without fatigue.</p></div>
+        </div>
+        <div class="carousel-slide" role="group" aria-label="Slide 3 of 4">
+          <div class="slide-bg"><svg width="100%" height="100%" viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s3g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2E1E12"/><stop offset="40%" stop-color="#5C4229"/><stop offset="70%" stop-color="#7A5C3E"/><stop offset="100%" stop-color="#A5543A"/></linearGradient></defs><rect width="1200" height="480" fill="url(#s3g)"/><g opacity="0.09" stroke="rgba(245,239,230,1)" stroke-width="1"><line x1="600" y1="0" x2="600" y2="480"/><line x1="750" y1="0" x2="750" y2="480"/><line x1="900" y1="0" x2="900" y2="480"/><line x1="1050" y1="0" x2="1050" y2="480"/><line x1="600" y1="0" x2="1200" y2="240"/><line x1="600" y1="240" x2="1200" y2="480"/></g><g fill="rgba(245,239,230,0.22)"><circle cx="720" cy="120" r="6"/><circle cx="760" cy="120" r="6"/><circle cx="800" cy="120" r="6"/><circle cx="840" cy="120" r="6"/><circle cx="740" cy="160" r="6"/><circle cx="780" cy="160" r="6"/><circle cx="820" cy="160" r="6"/><circle cx="720" cy="200" r="6"/><circle cx="760" cy="200" r="6"/><circle cx="800" cy="200" r="6"/><circle cx="840" cy="200" r="6"/><circle cx="740" cy="240" r="6"/><circle cx="780" cy="240" r="6"/><circle cx="720" cy="280" r="6"/><circle cx="760" cy="280" r="6"/><circle cx="800" cy="280" r="6"/><circle cx="840" cy="280" r="6"/></g></svg></div>
+          <div class="slide-overlay"></div>
+          <div class="slide-content"><span class="slide-tag">Pattern Library</span><h3 class="slide-title">Granny Square &amp;<br/>Mandala Patterns</h3><p class="slide-desc">Over 50 exclusive downloadable patterns from beginner florals to advanced heirloom mandalas. Printable PDFs included.</p></div>
+        </div>
+        <div class="carousel-slide" role="group" aria-label="Slide 4 of 4">
+          <div class="slide-bg"><svg width="100%" height="100%" viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="s4g" cx="50%" cy="50%" r="80%"><stop offset="0%" stop-color="#D4B896"/><stop offset="40%" stop-color="#C26B4B"/><stop offset="100%" stop-color="#5C4229"/></radialGradient></defs><rect width="1200" height="480" fill="url(#s4g)"/><rect x="600" y="60" width="540" height="360" rx="24" fill="rgba(46,30,18,0.35)"/><rect x="630" y="90" width="480" height="300" rx="16" fill="rgba(46,30,18,0.5)"/><rect x="660" y="120" width="420" height="240" rx="10" fill="rgba(245,239,230,0.08)"/><circle cx="870" cy="240" r="40" fill="rgba(194,107,75,0.7)"/><polygon points="858,220 858,260 900,240" fill="white"/></svg></div>
+          <div class="slide-overlay"></div>
+          <div class="slide-content"><span class="slide-tag">Live Classes</span><h3 class="slide-title">Interactive Live<br/>Demo Sessions</h3><p class="slide-desc">Real-time learning with our expert instructors. Ask questions, get feedback, and crochet together from your home.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-dots" role="tablist">
+      <button class="carousel-dot active" id="dot-0" role="tab" aria-selected="true" aria-label="Slide 1" onclick="goToSlide(0)"></button>
+      <button class="carousel-dot" id="dot-1" role="tab" aria-selected="false" aria-label="Slide 2" onclick="goToSlide(1)"></button>
+      <button class="carousel-dot" id="dot-2" role="tab" aria-selected="false" aria-label="Slide 3" onclick="goToSlide(2)"></button>
+      <button class="carousel-dot" id="dot-3" role="tab" aria-selected="false" aria-label="Slide 4" onclick="goToSlide(3)"></button>
+    </div>
+  </div>
+</section>
+<section id="roadmap" aria-labelledby="roadmap-title">
+  <div class="container">
+    <div class="section-label">Learning Path</div>
+    <h2 class="section-title" id="roadmap-title">Your Crochet <em>Journey</em><br/>Step by Step</h2>
+    <p class="section-desc">A structured, beginner-to-expert curriculum designed to build real skills, not just get through lessons.</p>
+    <div class="roadmap-grid">
+      <div class="roadmap-steps" role="list">
+        <div class="roadmap-step active" role="listitem" id="step-1" onclick="selectStep(1)" tabindex="0"><div class="step-number">01</div><div class="step-body"><div class="step-title">Foundations &amp; First Stitches</div><div class="step-desc">Slip knot, chain stitch, single crochet - master your starting toolkit with close-up video guidance.</div><div class="step-badge">4 Hours &middot; 8 Lessons &middot; Beginner</div></div></div>
+        <div class="roadmap-step" role="listitem" id="step-2" onclick="selectStep(2)" tabindex="0"><div class="step-number">02</div><div class="step-body"><div class="step-title">Core Stitch Library</div><div class="step-desc">Half-double, double, treble crochet and their variations. Build speed and consistency in every stitch.</div><div class="step-badge">6 Hours &middot; 12 Lessons &middot; Beginner+</div></div></div>
+        <div class="roadmap-step" role="listitem" id="step-3" onclick="selectStep(3)" tabindex="0"><div class="step-number">03</div><div class="step-body"><div class="step-title">Reading Patterns &amp; Charts</div><div class="step-desc">Decode US and UK notation, stitch diagrams, and written instructions for any published pattern.</div><div class="step-badge">5 Hours &middot; 10 Lessons &middot; Intermediate</div></div></div>
+        <div class="roadmap-step" role="listitem" id="step-4" onclick="selectStep(4)" tabindex="0"><div class="step-number">04</div><div class="step-body"><div class="step-title">Colour Work &amp; Texture</div><div class="step-desc">Tapestry crochet, colour changes, bobble stitches and surface embellishments for dimensional designs.</div><div class="step-badge">8 Hours &middot; 16 Lessons &middot; Intermediate</div></div></div>
+        <div class="roadmap-step" role="listitem" id="step-5" onclick="selectStep(5)" tabindex="0"><div class="step-number">05</div><div class="step-body"><div class="step-title">Advanced Projects &amp; Certification</div><div class="step-desc">Complete your graded project, get instructor feedback, and earn your certificate.</div><div class="step-badge">Certificate &middot; Final Assessment &middot; Advanced</div></div></div>
+      </div>
+      <div class="roadmap-preview">
+        <div class="preview-card" id="preview-card">
+          <div class="preview-header">
+            <div class="preview-icon" id="preview-icon">&#129700;</div>
+            <div><div class="preview-title" id="preview-title">Foundations &amp; First Stitches<span id="preview-subtitle">Module 1 &middot; Beginner Level</span></div></div>
+          </div>
+          <div class="preview-list" id="preview-list">
+            <div class="preview-list-item done"><div class="check">&#10003;</div><span>How to hold yarn and hook</span></div>
+            <div class="preview-list-item done"><div class="check">&#10003;</div><span>Slip knot and foundation chain</span></div>
+            <div class="preview-list-item done"><div class="check">&#10003;</div><span>Single crochet in rows</span></div>
+            <div class="preview-list-item"><div class="check">&#9675;</div><span>Turning chains and tension</span></div>
+            <div class="preview-list-item"><div class="check">&#9675;</div><span>Finishing off and weaving ends</span></div>
+            <div class="preview-list-item"><div class="check">&#9675;</div><span>Your first mini swatch project</span></div>
+          </div>
+          <div class="preview-progress">
+            <div class="preview-progress-label"><span>Module Progress</span><span id="preview-pct">50%</span></div>
+            <div class="preview-progress-bar"><div class="preview-progress-fill" id="preview-fill" style="width:50%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="palette-tool" aria-labelledby="palette-title">
+  <div class="container">
+    <div class="palette-header">
+      <div class="section-label">Colour Studio</div>
+      <h2 class="section-title" id="palette-title">Build Your <em>Dream</em><br/>Colour Combination</h2>
+      <p class="section-desc">Experiment with our signature yarn shades and discover your perfect project palette before you buy.</p>
+    </div>
+    <div class="palette-builder">
+      <div class="palette-top">
+        <div>
+          <div class="palette-label">Choose Your Primary Colour</div>
+          <div class="color-swatches" role="group" aria-label="Primary color selection">
+            <div class="swatch selected" data-name="Terracotta" data-color="#C26B4B" style="background:#C26B4B" onclick="selectSwatch(this,'primary')" role="button" tabindex="0" aria-label="Terracotta"></div>
+            <div class="swatch" data-name="Burnt Sienna" data-color="#A5543A" style="background:#A5543A" onclick="selectSwatch(this,'primary')" role="button" tabindex="0" aria-label="Burnt Sienna"></div>
+            <div class="swatch" data-name="Sand" data-color="#D4B896" style="background:#D4B896" onclick="selectSwatch(this,'primary')" role="button" tabindex="0" aria-label="Sand"></div>
+            <div class="swatch" data-name="Cream" data-color="#F5EFE6" style="background:#F5EFE6;border:1px solid #D4B896" onclick="selectSwatch(this,'primary')" role="button" tabindex="0" aria-label="Cream"></div>
+            <div class="swatch" data-name="Hazelnut" data-color="#7A5C3E" style="background:#7A5C3E" onclick="selectSwatch(this,'primary')" role="button" tabindex="0" aria-label="Hazelnut"></div>
+            <div class="swatch" data-name="Dark Roast" data-color="#5C4229" style="background:#5C4229" onclick="selectSwatch(this,'primary')" role="button" tabindex="0" aria-label="Dark Roast"></div>
+            <div class="swatch" data-name="Blush Rose" data-color="#E8A598" style="background:#E8A598" onclick="selectSwatch(this,'primary')" role="button" tabindex="0" aria-label="Blush Rose"></div>
+            <div class="swatch" data-name="Sage" data-color="#8A9E7E" style="background:#8A9E7E" onclick="selectSwatch(this,'primary')" role="button" tabindex="0" aria-label="Sage"></div>
+            <div class="swatch" data-name="Dusty Blue" data-color="#7A92A5" style="background:#7A92A5" onclick="selectSwatch(this,'primary')" role="button" tabindex="0" aria-label="Dusty Blue"></div>
+            <div class="swatch" data-name="Plum" data-color="#7A5C6E" style="background:#7A5C6E" onclick="selectSwatch(this,'primary')" role="button" tabindex="0" aria-label="Plum"></div>
+          </div>
+          <div class="palette-label" style="margin-top:28px">Choose Your Accent Colour</div>
+          <div class="color-swatches" id="accent-swatches" role="group" aria-label="Accent color selection">
+            <div class="swatch selected" data-name="Cream" data-color="#F5EFE6" style="background:#F5EFE6;border:1px solid #D4B896" onclick="selectSwatch(this,'accent')" role="button" tabindex="0" aria-label="Cream"></div>
+            <div class="swatch" data-name="Sand Lt" data-color="#E8D5BF" style="background:#E8D5BF" onclick="selectSwatch(this,'accent')" role="button" tabindex="0" aria-label="Sand Light"></div>
+            <div class="swatch" data-name="Terra Lt" data-color="#D9876A" style="background:#D9876A" onclick="selectSwatch(this,'accent')" role="button" tabindex="0" aria-label="Terracotta Light"></div>
+            <div class="swatch" data-name="Hazel Lt" data-color="#9B7A59" style="background:#9B7A59" onclick="selectSwatch(this,'accent')" role="button" tabindex="0" aria-label="Hazelnut Light"></div>
+            <div class="swatch" data-name="White" data-color="#FEFCF9" style="background:#FEFCF9;border:1px solid #D4B896" onclick="selectSwatch(this,'accent')" role="button" tabindex="0" aria-label="White"></div>
+            <div class="swatch" data-name="Blush" data-color="#F2C5BA" style="background:#F2C5BA" onclick="selectSwatch(this,'accent')" role="button" tabindex="0" aria-label="Blush"></div>
+            <div class="swatch" data-name="Sage Lt" data-color="#B5C9A8" style="background:#B5C9A8" onclick="selectSwatch(this,'accent')" role="button" tabindex="0" aria-label="Sage Light"></div>
+            <div class="swatch" data-name="Gold" data-color="#D4A843" style="background:#D4A843" onclick="selectSwatch(this,'accent')" role="button" tabindex="0" aria-label="Gold"></div>
+          </div>
+        </div>
+        <div>
+          <div class="palette-label-title" id="combo-name">Terracotta + Cream</div>
+          <div style="font-size:12px;color:var(--text-light);margin-bottom:16px" id="combo-mood">Warm &middot; Inviting &middot; Classic</div>
+          <div class="palette-combo" id="palette-combo">
+            <div class="combo-swatch" id="combo-primary" style="background:#C26B4B"><span class="combo-swatch-label">Primary</span></div>
+            <div class="combo-swatch" id="combo-accent" style="background:#F5EFE6"><span class="combo-swatch-label">Accent</span></div>
+            <div class="combo-swatch" id="combo-neutral" style="background:#D4B896"><span class="combo-swatch-label">Neutral</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="palette-label">Curated Combinations</div>
+      <div class="palette-suggestions" role="list">
+        <div class="suggestion-card active" role="listitem" onclick="applySuggestion(this,'#C26B4B','#F5EFE6','Terracotta + Cream','Warm Inviting Classic')" tabindex="0"><div class="suggestion-swatches"><div class="suggestion-swatch" style="background:#C26B4B"></div><div class="suggestion-swatch" style="background:#D4B896"></div><div class="suggestion-swatch" style="background:#F5EFE6"></div></div><div class="suggestion-name">Terra Cream</div><div class="suggestion-mood">Warm &amp; Cozy</div></div>
+        <div class="suggestion-card" role="listitem" onclick="applySuggestion(this,'#5C4229','#9B7A59','Hazelnut Duo','Rich Earthy Timeless')" tabindex="0"><div class="suggestion-swatches"><div class="suggestion-swatch" style="background:#5C4229"></div><div class="suggestion-swatch" style="background:#9B7A59"></div><div class="suggestion-swatch" style="background:#D4B896"></div></div><div class="suggestion-name">Hazelnut Duo</div><div class="suggestion-mood">Rich &amp; Earthy</div></div>
+        <div class="suggestion-card" role="listitem" onclick="applySuggestion(this,'#E8A598','#F5EFE6','Blush Garden','Soft Romantic Delicate')" tabindex="0"><div class="suggestion-swatches"><div class="suggestion-swatch" style="background:#E8A598"></div><div class="suggestion-swatch" style="background:#F2C5BA"></div><div class="suggestion-swatch" style="background:#F5EFE6"></div></div><div class="suggestion-name">Blush Garden</div><div class="suggestion-mood">Soft &amp; Romantic</div></div>
+        <div class="suggestion-card" role="listitem" onclick="applySuggestion(this,'#8A9E7E','#D4B896','Sage and Sand','Natural Botanical Calm')" tabindex="0"><div class="suggestion-swatches"><div class="suggestion-swatch" style="background:#8A9E7E"></div><div class="suggestion-swatch" style="background:#B5C9A8"></div><div class="suggestion-swatch" style="background:#D4B896"></div></div><div class="suggestion-name">Sage &amp; Sand</div><div class="suggestion-mood">Natural &amp; Calm</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="contact-form-section" aria-labelledby="form-section-title">
+  <div class="container">
+    <div class="form-grid">
+      <div class="form-left fade-up">
+        <div class="section-label">Free Demo Class</div>
+        <h2 class="section-title" id="form-section-title">Start Your Crochet<br/><em>Story Today</em></h2>
+        <p class="section-desc">Book a complimentary 45-minute live session. No experience needed - just bring curiosity and a hook.</p>
+        <div class="form-features">
+          <div class="form-feature"><div class="form-feature-icon">&#127909;</div><div class="form-feature-text"><strong>Live Video Session</strong><span>One-on-one with a certified crochet instructor via Zoom or Google Meet</span></div></div>
+          <div class="form-feature"><div class="form-feature-icon">&#128230;</div><div class="form-feature-text"><strong>Free Starter Kit</strong><span>First 50 sign-ups receive a beginner yarn and hook bundle delivered to your door</span></div></div>
+          <div class="form-feature"><div class="form-feature-icon">&#128197;</div><div class="form-feature-text"><strong>Flexible Scheduling</strong><span>Morning, afternoon and evening slots available seven days a week</span></div></div>
+          <div class="form-feature"><div class="form-feature-icon">&#127891;</div><div class="form-feature-text"><strong>Certificate on Completion</strong><span>Every course comes with a signed, shareable digital certificate from KHAN Academy</span></div></div>
+        </div>
+      </div>
+      <div class="form-right fade-up" style="transition-delay:0.15s">
+        <div class="form-title">Book Your Free Demo</div>
+        <div class="form-subtitle">Fill in your details and we will confirm within 24 hours.</div>
+        <form id="demo-form" onsubmit="submitDemoForm(event)" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label for="f-fname">First Name</label><input type="text" id="f-fname" name="firstname" placeholder="Aisha" required autocomplete="given-name"/></div>
+            <div class="form-group"><label for="f-lname">Last Name</label><input type="text" id="f-lname" name="lastname" placeholder="Khan" required autocomplete="family-name"/></div>
+          </div>
+          <div class="form-group"><label for="f-email">Email Address</label><input type="email" id="f-email" name="email" placeholder="aisha@example.com" required autocomplete="email"/></div>
+          <div class="form-group"><label for="f-phone">WhatsApp / Phone Number</label><input type="tel" id="f-phone" name="phone" placeholder="+92 300 000 0000" autocomplete="tel"/></div>
+          <div class="form-group"><label for="f-level">Your Crochet Level</label><select id="f-level" name="level"><option value="" disabled selected>Select your experience level...</option><option value="complete-beginner">Complete Beginner - never held a hook</option><option value="some-experience">Some Experience - know basic stitches</option><option value="intermediate">Intermediate - can follow patterns</option><option value="advanced">Advanced - looking to refine and certify</option></select></div>
+          <div class="form-group"><label for="f-slot">Preferred Session Time</label><select id="f-slot" name="slot"><option value="" disabled selected>Choose a time slot...</option><option value="morning">Morning (9 AM to 12 PM)</option><option value="afternoon">Afternoon (1 PM to 5 PM)</option><option value="evening">Evening (6 PM to 9 PM)</option></select></div>
+          <div class="form-group"><label for="f-message">Anything you would like us to know?</label><textarea id="f-message" name="message" placeholder="Tell us your goals, what you would like to make, or any questions you have..."></textarea></div>
+          <button type="submit" class="form-submit" id="form-submit-btn">&#128197; Book My Free Demo Class</button>
+          <div class="form-note">&#128274; Your information is private. No spam, ever.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="testimonials" aria-labelledby="testimonials-title">
+  <div class="container">
+    <div class="testimonials-header">
+      <div class="section-label">Student Stories</div>
+      <h2 class="section-title" id="testimonials-title">Loved by Crafters<br/>Across <em>Pakistan &amp; Beyond</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card feat-card fade-up">
+        <div class="feat-img" aria-hidden="true">&#127891;</div>
+        <div>
+          <div class="testimonial-quote" aria-hidden="true">"</div>
+          <p class="testimonial-text">I joined Threads and Knots with zero experience. Within three months I was selling my own handmade bags at a local market in Karachi. The instructors patience and the structured roadmap made all the difference. This academy genuinely changed my livelihood.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#C26B4B,#7A5C3E)" aria-hidden="true">S</div>
+            <div class="author-info"><strong>Sana Mirza</strong><span>Karachi, Pakistan &middot; Enrolled 2023</span></div>
+            <div class="author-stars" aria-label="5 star rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up" style="transition-delay:0.1s">
+        <div class="testimonial-quote" aria-hidden="true">"</div>
+        <p class="testimonial-text">The colour palette tool helped me plan my entire baby blanket project before ordering yarn. Saved me so much money and the result was exactly what I pictured!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#D4B896,#9B7A59)" aria-hidden="true">Z</div>
+          <div class="author-info"><strong>Zara Hussain</strong><span>Lahore &middot; Intermediate Course</span></div>
+          <div class="author-stars" aria-label="5 star rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up" style="transition-delay:0.2s">
+        <div class="testimonial-quote" aria-hidden="true">"</div>
+        <p class="testimonial-text">The live demo class was incredible. My instructor could see my hands through the camera and corrected my tension in real time. I tried five YouTube channels before this - nothing compared.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#7A5C6E,#5C4229)" aria-hidden="true">N</div>
+          <div class="author-info"><strong>Noor Fatima</strong><span>Islamabad &middot; Beginner Course</span></div>
+          <div class="author-stars" aria-label="5 star rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up" style="transition-delay:0.3s">
+        <div class="testimonial-quote" aria-hidden="true">"</div>
+        <p class="testimonial-text">Got my certificate framed and hanging in my craft room. The Advanced course pushed me to create complex tapestry pieces I never thought I could make. Worth every rupee.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#8A9E7E,#5C7A5C)" aria-hidden="true">A</div>
+          <div class="author-info"><strong>Ayesha Rauf</strong><span>Dubai, UAE &middot; Advanced Course</span></div>
+          <div class="author-stars" aria-label="5 star rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title" id="faq-title">Everything You <em>Need<br/>to Know</em></h2>
+    <div class="faq-grid">
+      <div class="faq-left fade-up">
+        <div class="faq-visual">
+          <div class="faq-visual-icon">&#129700;</div>
+          <div class="faq-visual-title">Still have questions?</div>
+          <div class="faq-visual-desc">Our team is available 7 days a week to guide you through course selection, scheduling, and anything else on your mind.</div>
+          <button class="btn-primary" onclick="document.getElementById('contact-form-section').scrollIntoView({behavior:'smooth'})" style="margin:0 auto;display:inline-flex">Chat With Us <span class="arrow">&#8594;</span></button>
+        </div>
+      </div>
+      <div class="faq-right">
+        <div class="faq-item open" id="faq-1"><button class="faq-question" onclick="toggleFaq('faq-1')" aria-expanded="true" aria-controls="faq-1-answer">Do I need any prior experience to join?<span class="faq-chevron" aria-hidden="true">&#9662;</span></button><div class="faq-answer" id="faq-1-answer"><div class="faq-answer-inner">Absolutely not! Our Beginner Track starts from scratch. We welcome complete beginners warmly and will have you crocheting your first project within two sessions.</div></div></div>
+        <div class="faq-item" id="faq-2"><button class="faq-question" onclick="toggleFaq('faq-2')" aria-expanded="false" aria-controls="faq-2-answer">What materials will I need for the classes?<span class="faq-chevron" aria-hidden="true">&#9662;</span></button><div class="faq-answer" id="faq-2-answer"><div class="faq-answer-inner">For the beginner course, just a 5mm crochet hook and a ball of medium-weight yarn in any light colour. Our free starter kit covers all this if you sign up early.</div></div></div>
+        <div class="faq-item" id="faq-3"><button class="faq-question" onclick="toggleFaq('faq-3')" aria-expanded="false" aria-controls="faq-3-answer">Are the classes live or pre-recorded?<span class="faq-chevron" aria-hidden="true">&#9662;</span></button><div class="faq-answer" id="faq-3-answer"><div class="faq-answer-inner">We offer both! Every course includes high-quality pre-recorded lessons plus scheduled live demo sessions with an instructor. The free demo class is 100% live and personalised.</div></div></div>
+        <div class="faq-item" id="faq-4"><button class="faq-question" onclick="toggleFaq('faq-4')" aria-expanded="false" aria-controls="faq-4-answer">Do I get a certificate after completing a course?<span class="faq-chevron" aria-hidden="true">&#9662;</span></button><div class="faq-answer" id="faq-4-answer"><div class="faq-answer-inner">Yes! Upon completing all lessons and submitting your graded project, you will receive a signed digital certificate from Threads and Knots Academy under KHAN. Shareable on LinkedIn and printable.</div></div></div>
+        <div class="faq-item" id="faq-5"><button class="faq-question" onclick="toggleFaq('faq-5')" aria-expanded="false" aria-controls="faq-5-answer">Can I access course content after it ends?<span class="faq-chevron" aria-hidden="true">&#9662;</span></button><div class="faq-answer" id="faq-5-answer"><div class="faq-answer-inner">Yes - all enrolled students get lifetime access to their course videos, pattern downloads, and class notes. Rewatch lessons as many times as you like on any device.</div></div></div>
+        <div class="faq-item" id="faq-6"><button class="faq-question" onclick="toggleFaq('faq-6')" aria-expanded="false" aria-controls="faq-6-answer">How much does enrollment cost?<span class="faq-chevron" aria-hidden="true">&#9662;</span></button><div class="faq-answer" id="faq-6-answer"><div class="faq-answer-inner">Our Beginner course starts at PKR 2,999. The full academy membership is PKR 9,999 payable in instalments. The free demo class is always completely free with no strings attached.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer id="main-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="36" height="36" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="19" cy="19" r="18" fill="rgba(255,255,255,0.06)" stroke="rgba(212,184,150,0.3)" stroke-width="1.5"/><path d="M9 19 C9 13 14 9 19 9 C24 9 29 13 29 19" stroke="#D9876A" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M12 22 C13 18 16 15 19 15 C22 15 25 18 26 22" stroke="#D4B896" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M8 26 Q19 20 30 26" stroke="rgba(212,184,150,0.6)" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="19" cy="19" r="3" fill="#C26B4B"/></svg>
+          <div class="footer-logo-text"><div class="logo-main">Threads &amp; Knots</div><div class="logo-sub">Academy by KHAN</div></div>
+        </div>
+        <p class="footer-desc">Pakistan's premier online crochet school, blending traditional craft with modern education. Learn, create, and certify from home.</p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="#" class="social-btn" aria-label="Instagram">&#120128;</a>
+          <a href="#" class="social-btn" aria-label="Facebook">&#120125;</a>
+          <a href="#" class="social-btn" aria-label="YouTube">&#9654;</a>
+          <a href="#" class="social-btn" aria-label="WhatsApp">&#128222;</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Courses</div>
+        <ul class="footer-links"><li><a href="#roadmap">Beginner Crochet I</a></li><li><a href="#roadmap">Core Stitch Library</a></li><li><a href="#roadmap">Pattern Reading</a></li><li><a href="#roadmap">Colour Work &amp; Texture</a></li><li><a href="#roadmap">Advanced Certification</a></li><li><a href="#contact-form-section">Free Demo Class</a></li></ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Academy</div>
+        <ul class="footer-links"><li><a href="#">About KHAN</a></li><li><a href="#">Our Instructors</a></li><li><a href="#testimonials">Student Stories</a></li><li><a href="#palette-tool">Colour Studio</a></li><li><a href="#faq">FAQ</a></li><li><a href="#">Blog &amp; Tutorials</a></li></ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Get In Touch</div>
+        <div class="footer-contact">
+          <div class="footer-contact-item"><div class="contact-icon" aria-hidden="true">&#9993;</div><div class="contact-detail"><strong>Email Us</strong><span>hello.khan@threadsknots.pk</span></div></div>
+          <div class="footer-contact-item"><div class="contact-icon" aria-hidden="true">&#9990;</div><div class="contact-detail"><strong>Call / WhatsApp</strong><span>+92 300 123 4567</span></div></div>
+          <div class="footer-contact-item"><div class="contact-icon" aria-hidden="true">&#128205;</div><div class="contact-detail"><strong>Studio Address</strong><span>Block 14, Gulshan-e-Iqbal, Karachi, Pakistan</span></div></div>
+          <div class="footer-contact-item"><div class="contact-icon" aria-hidden="true">&#128336;</div><div class="contact-detail"><strong>Class Hours</strong><span>Mon &ndash; Sun &middot; 9 AM &ndash; 9 PM PKT</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">&#169; 2024 <strong>KHAN &middot; Threads &amp; Knots Academy</strong>. All rights reserved. Made with love in Karachi.</div>
+      <div class="footer-bottom-right"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Refund Policy</a><a href="#">Sitemap</a></div>
+    </div>
+  </div>
+</footer>
+<script>
+'use strict';
+const header=document.getElementById('main-header');
+window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>40);});
+function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('sidebar-overlay').classList.add('active');document.getElementById('menu-toggle').setAttribute('aria-expanded','true');document.body.style.overflow='hidden';}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.remove('active');document.getElementById('menu-toggle').setAttribute('aria-expanded','false');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar();});
+function closeBadge(){const b=document.getElementById('badge-popup');b.style.opacity='0';b.style.transform='translateX(-40px)';setTimeout(()=>b.remove(),400);}
+const badgeMessages=[{icon:'🏅',title:'Certificate Earned!',name:'Fatima just completed Beginner Crochet I'},{icon:'🎉',title:'New Student Joined!',name:'Mariam enrolled in Core Stitch Library'},{icon:'⭐',title:'5-Star Review!',name:'Zara gave Advanced Course 5 stars'},{icon:'🧶',title:'Pattern Downloaded!',name:'Noor downloaded the Mandala Pattern PDF'}];
+let badgeIdx=0;
+setInterval(()=>{badgeIdx=(badgeIdx+1)%badgeMessages.length;const b=document.getElementById('badge-popup');if(!b)return;const m=badgeMessages[badgeIdx];b.querySelector('.badge-icon').textContent=m.icon;b.querySelector('.badge-text strong').textContent=m.title;b.querySelector('.badge-text span').textContent=m.name;},6000);
+let currentSlide=0;const totalSlides=4;const track=document.getElementById('carousel-track');
+function updateCarousel(){track.style.transform=`translateX(-${currentSlide*100}%)`;document.querySelectorAll('.carousel-dot').forEach((d,i)=>{d.classList.toggle('active',i===currentSlide);d.setAttribute('aria-selected',i===currentSlide);});}
+function goToSlide(n){currentSlide=((n%totalSlides)+totalSlides)%totalSlides;updateCarousel();}
+document.getElementById('carousel-next').addEventListener('click',()=>goToSlide(currentSlide+1));
+document.getElementById('carousel-prev').addEventListener('click',()=>goToSlide(currentSlide-1));
+let autoSlide=setInterval(()=>goToSlide(currentSlide+1),5000);
+track.parentElement.addEventListener('mouseenter',()=>clearInterval(autoSlide));
+track.parentElement.addEventListener('mouseleave',()=>{autoSlide=setInterval(()=>goToSlide(currentSlide+1),5000);});
+let touchStartX=0;
+track.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX;},{passive:true});
+track.addEventListener('touchend',e=>{const dx=touchStartX-e.changedTouches[0].clientX;if(Math.abs(dx)>50)goToSlide(dx>0?currentSlide+1:currentSlide-1);});
+const stepData={1:{icon:'🧶',title:'Foundations & First Stitches',sub:'Module 1 · Beginner Level',progress:50,items:['How to hold yarn and hook','Slip knot and foundation chain','Single crochet in rows','Turning chains and tension','Finishing off and weaving ends','Your first mini swatch project'],done:3},2:{icon:'✂️',title:'Core Stitch Library',sub:'Module 2 · Beginner+',progress:25,items:['Half-double crochet (hdc)','Double crochet (dc)','Treble crochet (tr)','Extended stitches','Gauge swatching','Practice sampler project'],done:2},3:{icon:'📋',title:'Reading Patterns & Charts',sub:'Module 3 · Intermediate',progress:0,items:['US vs UK notation','Reading written patterns','Stitch diagram symbols','Working from a chart','Abbreviation glossary','Independent pattern challenge'],done:0},4:{icon:'🎨',title:'Colour Work & Texture',sub:'Module 4 · Intermediate',progress:0,items:['Colour change techniques','Carrying yarn across rows','Tapestry crochet basics','Bobble and popcorn stitches','Surface crochet embellishment','Tapestry mini-bag project'],done:0},5:{icon:'🏅',title:'Advanced Projects & Certification',sub:'Module 5 · Advanced',progress:0,items:['Complex motif joining','3D sculptural crochet','Garment sizing and shaping','Final graded project','Instructor review and feedback','Receive your certificate'],done:0}};
+function selectStep(n){document.querySelectorAll('.roadmap-step').forEach((s,i)=>{s.classList.toggle('active',i+1===n);});const d=stepData[n];document.getElementById('preview-icon').textContent=d.icon;document.getElementById('preview-title').innerHTML=d.title+'<span id="preview-subtitle">'+d.sub+'</span>';document.getElementById('preview-pct').textContent=d.progress+'%';document.getElementById('preview-fill').style.width=d.progress+'%';document.getElementById('preview-list').innerHTML=d.items.map((item,idx)=>`<div class="preview-list-item${idx<d.done?' done':''}"><div class="check">${idx<d.done?'✓':'○'}</div><span>${item}</span></div>`).join('');}
+document.querySelectorAll('.roadmap-step').forEach((step,i)=>{step.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectStep(i+1);}});});
+let primaryColor='#C26B4B',accentColor='#F5EFE6';
+function selectSwatch(el,type){const parent=el.parentElement;parent.querySelectorAll('.swatch').forEach(s=>s.classList.remove('selected'));el.classList.add('selected');const col=el.dataset.color;if(type==='primary'){primaryColor=col;document.getElementById('combo-primary').style.background=col;}else{accentColor=col;document.getElementById('combo-accent').style.background=col;}const pName=document.querySelector('#palette-tool .color-swatches .swatch.selected')?.dataset.name||'Primary';const aName=document.getElementById('accent-swatches')?.querySelector('.swatch.selected')?.dataset.name||'Accent';document.getElementById('combo-name').textContent=pName+' + '+aName;}
+function applySuggestion(el,p,a,name,mood){document.querySelectorAll('.suggestion-card').forEach(c=>c.classList.remove('active'));el.classList.add('active');primaryColor=p;accentColor=a;document.getElementById('combo-primary').style.background=p;document.getElementById('combo-accent').style.background=a;document.getElementById('combo-name').textContent=name;document.getElementById('combo-mood').textContent=mood;}
+function toggleFaq(id){const item=document.getElementById(id);const isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-question').setAttribute('aria-expanded','false');});if(!isOpen){item.classList.add('open');item.querySelector('.faq-question').setAttribute('aria-expanded','true');}}
+function submitDemoForm(e){e.preventDefault();const btn=document.getElementById('form-submit-btn');btn.textContent='Booking...';btn.disabled=true;setTimeout(()=>{btn.textContent='Booked! See you soon.';btn.style.background='linear-gradient(135deg,#5C7A5C,#3D5C3D)';const toast=document.getElementById('form-toast');toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),5000);},1800);}
+const fadeEls=document.querySelectorAll('.fade-up');
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+fadeEls.forEach(el=>observer.observe(el));
+document.getElementById('header-search-input').addEventListener('keydown',function(e){if(e.key==='Enter'&&this.value.trim()){const val=this.value.toLowerCase();const map={roadmap:'#roadmap',pattern:'#roadmap',stitch:'#roadmap',colour:'#palette-tool',color:'#palette-tool',palette:'#palette-tool',demo:'#contact-form-section',book:'#contact-form-section',review:'#testimonials',faq:'#faq',contact:'#main-footer'};let target='#carousel-section';for(const[k,v] of Object.entries(map)){if(val.includes(k)){target=v;break;}}document.querySelector(target)?.scrollIntoView({behavior:'smooth'});this.blur();}});
+</script>
+</body>
+</html>
